@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thermoshift - Premium Temperature Converter</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            /* Element Variables Defaults (mapped to Nebula Space Theme) */
+            --bg-gradient: linear-gradient(135deg, #0b0f19 0%, #111827 50%, #1e1b4b 100%);
+            --card-bg: rgba(17, 24, 39, 0.6);
+            --card-border: rgba(255, 255, 255, 0.08);
+            --card-border-hover: rgba(255, 255, 255, 0.15);
+            --text-primary: #f3f4f6;
+            --text-secondary: #9ca3af;
+            --primary-accent: #6366f1;
+            --primary-accent-glow: rgba(99, 102, 241, 0.35);
+            
+            --input-bg: rgba(255, 255, 255, 0.04);
+            --input-focus-bg: rgba(255, 255, 255, 0.08);
+            --input-color: #ffffff;
+            --tab-bg: rgba(255, 255, 255, 0.03);
+            --result-card-bg: rgba(255, 255, 255, 0.02);
+            --result-card-hover: rgba(255, 255, 255, 0.04);
+            --badge-bg: rgba(255, 255, 255, 0.08);
+            --secondary-glow: #3b82f6;
+            --bulb-gradient-end: #312e81;
+            --tube-border: rgba(255, 255, 255, 0.15);
+
+            /* Temperature Color Profiles (Glows only) */
+            --temp-freezing-glow: rgba(6, 182, 212, 0.3);
+            --temp-cold-glow: rgba(59, 130, 246, 0.3);
+            --temp-moderate-glow: rgba(16, 185, 129, 0.3);
+            --temp-warm-glow: rgba(245, 158, 11, 0.3);
+            --temp-hot-glow: rgba(239, 68, 68, 0.3);
+            
+            --transition-speed: 0.3s;
+        }
+
+        /* --- THEMES CONFIGURATION --- */
+
+        /* Nebula Space Theme (Default Dark) */
+        body.theme-nebula {
+            --bg-gradient: linear-gradient(135deg, #0b0f19 0%, #111827 50%, #1e1b4b 100%);
+            --card-bg: rgba(17, 24, 39, 0.6);
+            --card-border: rgba(255, 255, 255, 0.08);
+            --card-border-hover: rgba(255, 255, 255, 0.15);
+            --text-primary: #f3f4f6;
+            --text-secondary: #9ca3af;
+            --primary-accent: #6366f1;
+            --primary-accent-glow: rgba(99, 102, 241, 0.35);
+            --input-bg: rgba(255, 255, 255, 0.04);
+            --input-focus-bg: rgba(255, 255, 255, 0.08);
+            --input-color: #ffffff;
+            --tab-bg: rgba(255, 255, 255, 0.03);
+            --result-card-bg: rgba(255, 255, 255, 0.02);
+            --result-card-hover: rgba(255, 255, 255, 0.04);
+            --badge-bg: rgba(255, 255, 255, 0.08);
+            --secondary-glow: #3b82f6;
+            --bulb-gradient-end: #312e81;
+            --tube-border: rgba(255, 255, 255, 0.15);
+        }
+
+        /* Cyberpunk Theme */
+        body.theme-cyberpunk {
+            --bg-gradient: linear-gradient(135deg, #0d0518 0%, #07010f 50%, #1f0126 100%);
+            --card-bg: rgba(26, 4, 43, 0.7);
+            --card-border: rgba(244, 63, 94, 0.25);
+            --card-border-hover: rgba(244, 63, 94, 0.5);
+            --text-primary: #fdf2f8;
+            --text-secondary: #f472b6;
+            --primary-accent: #d946ef;
+            --primary-accent-glow: rgba(217, 70, 239, 0.4);
+            --input-bg: rgba(217, 70, 239, 0.05);
+            --input-focus-bg: rgba(217, 70, 239, 0.12);
+            --input-color: #fdf2f8;
+            --tab-bg: rgba(217, 70, 239, 0.03);
+            --result-card-bg: rgba(217, 70, 239, 0.02);
+            --result-card-hover: rgba(217, 70, 239, 0.06);
+            --badge-bg: rgba(217, 70, 239, 0.15);
+            --secondary-glow: #06b6d4;
+            --bulb-gradient-end: #4a044e;
+            --tube-border: rgba(217, 70, 239, 0.25);
+        }
+
+        /* Nordic Forest Theme */
+        body.theme-forest {
+            --bg-gradient: linear-gradient(135deg, #022c22 0%, #061913 50%, #0f1c18 100%);
+            --card-bg: rgba(6, 30, 24, 0.75);
+            --card-border: rgba(16, 185, 129, 0.2);
+            --card-border-hover: rgba(16, 185, 129, 0.4);
+            --text-primary: #f0fdf4;
+            --text-secondary: #34d399;
+            --primary-accent: #10b981;
+            --primary-accent-glow: rgba(16, 185, 129, 0.4);
+            --input-bg: rgba(16, 185, 129, 0.05);
+            --input-focus-bg: rgba(16, 185, 129, 0.12);
+            --input-color: #f0fdf4;
+            --tab-bg: rgba(16, 185, 129, 0.03);
+            --result-card-bg: rgba(16, 185, 129, 0.02);
+            --result-card-hover: rgba(16, 185, 129, 0.06);
+            --badge-bg: rgba(16, 185, 129, 0.15);
+            --secondary-glow: #059669;
+            --bulb-gradient-end: #064e3b;
+            --tube-border: rgba(16, 185, 129, 0.25);
+        }
+
+        /* Light Glass Theme */
+        body.theme-light {
+            --bg-gradient: linear-gradient(135deg, #dbeafe 0%, #f3f4f6 50%, #fae8ff 100%);
+            --card-bg: rgba(255, 255, 255, 0.45);
+            --card-border: rgba(99, 102, 241, 0.18);
+            --card-border-hover: rgba(99, 102, 241, 0.35);
+            --text-primary: #1f2937;
+            --text-secondary: #4b5563;
+            --primary-accent: #4f46e5;
+            --primary-accent-glow: rgba(79, 70, 229, 0.2);
+            --input-bg: rgba(0, 0, 0, 0.03);
+            --input-focus-bg: rgba(0, 0, 0, 0.06);
+            --input-color: #1f2937;
+            --tab-bg: rgba(0, 0, 0, 0.02);
+            --result-card-bg: rgba(0, 0, 0, 0.015);
+            --result-card-hover: rgba(0, 0, 0, 0.04);
+            --badge-bg: rgba(0, 0, 0, 0.05);
+            --secondary-glow: #60a5fa;
+            --bulb-gradient-end: #1e3a8a;
+            --tube-border: rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: var(--bg-gradient);
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow-x: hidden;
+            position: relative;
+            transition: background var(--transition-speed), color var(--transition-speed);
+        }
+
+        /* Abstract Background Glows */
+        body::before, body::after {
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            filter: blur(120px);
+            z-index: -1;
+            opacity: 0.4;
+            transition: background-color 0.8s ease;
+        }
+
+        body::before {
+            top: 15%;
+            left: 20%;
+            background-color: var(--primary-accent);
+        }
+
+        body::after {
+            bottom: 15%;
+            right: 20%;
+            background-color: var(--secondary-glow);
+        }
+
+        /* App Container */
+        .app-container {
+            width: 100%;
+            max-width: 900px;
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--card-border);
+            border-radius: 24px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+            padding: 40px;
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 40px;
+            position: relative;
+            z-index: 10;
+            transition: background var(--transition-speed), border-color var(--transition-speed);
+        }
+
+        @media (max-width: 768px) {
+            .app-container {
+                grid-template-columns: 1fr;
+                padding: 24px;
+                gap: 32px;
+            }
+        }
+
+        /* Left Side: Controls & Results */
+        .converter-section {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        /* Header & Top Row layout */
+        .header-top-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .header h1 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--text-primary) 40%, var(--primary-accent) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.5px;
+        }
+
+        .header p {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            margin-bottom: 32px;
+        }
+
+        /* Theme Selector Menu */
+        .theme-menu {
+            display: flex;
+            gap: 8px;
+            background: var(--tab-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            padding: 4px;
+            transition: all var(--transition-speed);
+        }
+
+        .theme-btn {
+            background: transparent;
+            border: none;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1.1rem;
+            transition: transform var(--transition-speed), background-color var(--transition-speed), box-shadow var(--transition-speed);
+        }
+
+        .theme-btn:hover {
+            transform: scale(1.15);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .theme-btn.active {
+            background: var(--primary-accent);
+            box-shadow: 0 0 10px var(--primary-accent-glow);
+        }
+
+        body.theme-light .theme-btn:hover {
+            background: rgba(0, 0, 0, 0.05);
+        }
+
+        body.theme-light .theme-btn.active {
+            background: var(--primary-accent);
+            color: #ffffff;
+        }
+
+        /* Form Controls */
+        .input-group {
+            margin-bottom: 24px;
+            position: relative;
+        }
+
+        .input-label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-secondary);
+            margin-bottom: 10px;
+        }
+
+        .input-container {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .temp-input {
+            width: 100%;
+            background: var(--input-bg);
+            border: 2px solid var(--card-border);
+            border-radius: 16px;
+            padding: 16px 20px;
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--input-color);
+            font-family: inherit;
+            outline: none;
+            transition: all var(--transition-speed);
+        }
+
+        .temp-input:focus {
+            border-color: var(--primary-accent);
+            box-shadow: 0 0 15px var(--primary-accent-glow);
+            background: var(--input-focus-bg);
+        }
+
+        /* Segmented Unit Selector */
+        .unit-selector {
+            display: flex;
+            background: var(--tab-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 14px;
+            padding: 4px;
+            margin-bottom: 24px;
+            position: relative;
+            transition: background var(--transition-speed);
+        }
+
+        .unit-tab {
+            flex: 1;
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+            padding: 12px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            border-radius: 10px;
+            z-index: 2;
+            transition: color var(--transition-speed);
+            font-family: inherit;
+        }
+
+        .unit-tab.active {
+            color: var(--input-color);
+        }
+
+        .unit-slider {
+            position: absolute;
+            height: calc(100% - 8px);
+            width: calc(33.33% - 4px);
+            background: var(--primary-accent);
+            border-radius: 10px;
+            top: 4px;
+            left: 4px;
+            z-index: 1;
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.5s ease;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Range Slider */
+        .range-slider-container {
+            margin-bottom: 32px;
+        }
+
+        .range-slider {
+            width: 100%;
+            -webkit-appearance: none;
+            appearance: none;
+            height: 6px;
+            border-radius: 3px;
+            background: rgba(255, 255, 255, 0.1);
+            outline: none;
+            margin: 15px 0;
+            cursor: pointer;
+        }
+
+        body.theme-light .range-slider {
+            background: rgba(0, 0, 0, 0.08);
+        }
+
+        .range-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #ffffff;
+            border: 3px solid var(--primary-accent);
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.25);
+            transition: transform 0.1s, border-color var(--transition-speed);
+        }
+
+        .range-slider::-webkit-slider-thumb:hover {
+            transform: scale(1.2);
+        }
+
+        .range-limits {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        /* Error/Validation message */
+        .error-message {
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid rgba(239, 68, 68, 0.2);
+            color: #ef4444;
+            padding: 12px 16px;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            margin-bottom: 24px;
+            display: none;
+            align-items: center;
+            gap: 8px;
+            animation: fadeIn 0.3s ease;
+        }
+
+        body.theme-light .error-message {
+            background: rgba(239, 68, 68, 0.05);
+            color: #b91c1c;
+        }
+
+        /* Results Panel */
+        .results-container {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .result-card {
+            background: var(--result-card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all var(--transition-speed);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .result-card::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 4px;
+            background: var(--primary-accent);
+            transition: background-color var(--transition-speed);
+        }
+
+        .result-card:hover {
+            background: var(--result-card-hover);
+            transform: translateY(-2px);
+            border-color: var(--card-border-hover);
+        }
+
+        .result-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .result-label {
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-secondary);
+            margin-bottom: 4px;
+        }
+
+        .result-value {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--input-color);
+        }
+
+        .result-unit-badge {
+            font-size: 1.2rem;
+            font-weight: 700;
+            background: var(--badge-bg);
+            padding: 6px 12px;
+            border-radius: 10px;
+            color: var(--text-primary);
+            transition: background var(--transition-speed), color var(--transition-speed);
+        }
+
+        /* Right Side: Visualizer Column */
+        .visualizer-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.01);
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            padding: 30px;
+            min-height: 380px;
+            position: relative;
+            transition: border-color var(--transition-speed);
+        }
+
+        body.theme-light .visualizer-section {
+            background: rgba(0, 0, 0, 0.01);
+        }
+
+        .zone-badge {
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            padding: 6px 16px;
+            border-radius: 30px;
+            margin-bottom: 24px;
+            transition: all var(--transition-speed);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        /* Thermometer Graphic */
+        .thermometer-wrapper {
+            position: relative;
+            height: 250px;
+            width: 60px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .thermometer-tube {
+            width: 22px;
+            height: 200px;
+            background: var(--input-bg);
+            border: 2px solid var(--tube-border);
+            border-radius: 20px 20px 0 0;
+            position: relative;
+            overflow: hidden;
+            box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.3);
+            transition: border-color var(--transition-speed), background var(--transition-speed);
+        }
+
+        .thermometer-fluid {
+            width: 100%;
+            height: 50%; /* Animated dynamically */
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            background: linear-gradient(to top, var(--primary-accent), #a5b4fc);
+            border-radius: 0;
+            transition: height 0.6s cubic-bezier(0.2, 0.8, 0.2, 1), background var(--transition-speed);
+        }
+
+        .thermometer-bulb {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-accent) 0%, var(--bulb-gradient-end) 100%);
+            border: 2px solid var(--tube-border);
+            margin-top: -8px;
+            position: relative;
+            z-index: 2;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25), inset 2px 2px 5px rgba(255,255,255,0.2);
+            transition: background var(--transition-speed), border-color var(--transition-speed);
+        }
+
+        .thermometer-bulb::after {
+            content: '';
+            position: absolute;
+            top: 8px;
+            left: 8px;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.4);
+        }
+
+        /* Level Ticks */
+        .ticks {
+            position: absolute;
+            left: -18px;
+            height: 180px;
+            top: 10px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            font-size: 0.65rem;
+            color: var(--text-secondary);
+            font-weight: 600;
+        }
+
+        .tick-line {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .tick-line::after {
+            content: '';
+            width: 6px;
+            height: 1px;
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Dynamic State Colors classes */
+        .state-freezing {
+            --primary-accent: #06b6d4;
+            --primary-accent-glow: var(--temp-freezing-glow);
+        }
+        .state-cold {
+            --primary-accent: #3b82f6;
+            --primary-accent-glow: var(--temp-cold-glow);
+        }
+        .state-moderate {
+            --primary-accent: #10b981;
+            --primary-accent-glow: var(--temp-moderate-glow);
+        }
+        .state-warm {
+            --primary-accent: #f59e0b;
+            --primary-accent-glow: var(--temp-warm-glow);
+        }
+        .state-hot {
+            --primary-accent: #ef4444;
+            --primary-accent-glow: var(--temp-hot-glow);
+        }
+    </style>
+</head>
+<body class="theme-nebula state-moderate">
+
+    <div class="app-container">
+        
+        <!-- Left Side: Converter Core -->
+        <section class="converter-section">
+            <div class="header">
+                <div class="header-top-row">
+                    <h1>Thermoshift</h1>
+                    <div class="theme-menu">
+                        <button class="theme-btn active" data-theme="nebula" title="Nebula Space">🌌</button>
+                        <button class="theme-btn" data-theme="cyberpunk" title="Cyberpunk Grid">⚡</button>
+                        <button class="theme-btn" data-theme="forest" title="Nordic Forest">🌲</button>
+                        <button class="theme-btn" data-theme="light" title="Light Glass">☀️</button>
+                    </div>
+                </div>
+                <p>Convert temperatures instantly with precise calculations.</p>
+            </div>
+
+            <div class="converter-card">
+                
+                <!-- Temperature Value Input -->
+                <div class="input-group">
+                    <label class="input-label" for="tempVal">Enter Temperature</label>
+                    <div class="input-container">
+                        <input type="number" id="tempVal" class="temp-input" value="25" step="any" placeholder="e.g. 25">
+                    </div>
+                </div>
+
+                <!-- Unit Segmented Tabs -->
+                <div class="input-group" style="margin-bottom: 16px;">
+                    <label class="input-label">Original Unit</label>
+                    <div class="unit-selector" id="unitSelector">
+                        <button class="unit-tab active" data-unit="C" id="tabC">Celsius (°C)</button>
+                        <button class="unit-tab" data-unit="F" id="tabF">Fahrenheit (°F)</button>
+                        <button class="unit-tab" data-unit="K" id="tabK">Kelvin (K)</button>
+                        <div class="unit-slider" id="unitSlider"></div>
+                    </div>
+                </div>
+
+                <!-- Range Slider for fun interactive exploration -->
+                <div class="range-slider-container">
+                    <input type="range" id="tempSlider" class="range-slider" min="-100" max="200" value="25" step="0.5">
+                    <div class="range-limits">
+                        <span id="sliderMin">-100°C</span>
+                        <span id="sliderMax">200°C</span>
+                    </div>
+                </div>
+
+                <!-- Error alerts -->
+                <div class="error-message" id="errorMessage">
+                    <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16" style="flex-shrink:0;">
+                        <path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/>
+                        <path d="M7.002 12a1 1 0 1 1 2 0 1 1 0 0 1-2 0zM7.1 5.995a.905.905 0 1 1 1.8 0l-.35 3.507a.552.552 0 0 1-1.1 0L7.1 5.995z"/>
+                    </svg>
+                    <span id="errorText">Value cannot be below absolute zero!</span>
+                </div>
+
+                <!-- Converted Results -->
+                <div class="results-container">
+                    <div class="result-card" id="cardResult1">
+                        <div class="result-info">
+                            <span class="result-label" id="labelResult1">Fahrenheit</span>
+                            <span class="result-value" id="valResult1">77.00</span>
+                        </div>
+                        <div class="result-unit-badge" id="badgeResult1">°F</div>
+                    </div>
+                    <div class="result-card" id="cardResult2">
+                        <div class="result-info">
+                            <span class="result-label" id="labelResult2">Kelvin</span>
+                            <span class="result-value" id="valResult2">298.15</span>
+                        </div>
+                        <div class="result-unit-badge" id="badgeResult2">K</div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Right Side: Temperature Visualization -->
+        <section class="visualizer-section">
+            <span class="zone-badge" id="zoneBadge">Moderate</span>
+            
+            <div class="thermometer-wrapper">
+                <div class="ticks">
+                    <div class="tick-line"><span>Hot</span></div>
+                    <div class="tick-line"><span>Warm</span></div>
+                    <div class="tick-line"><span>Room</span></div>
+                    <div class="tick-line"><span>Cold</span></div>
+                    <div class="tick-line"><span>Freezing</span></div>
+                </div>
+                <div class="thermometer-tube">
+                    <div class="thermometer-fluid" id="fluid"></div>
+                </div>
+                <div class="thermometer-bulb" id="bulb"></div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Logic -->
+    <script>
+        const tempValEl = document.getElementById('tempVal');
+        const unitTabs = document.querySelectorAll('.unit-tab');
+        const unitSlider = document.getElementById('unitSlider');
+        const tempSlider = document.getElementById('tempSlider');
+        const sliderMinEl = document.getElementById('sliderMin');
+        const sliderMaxEl = document.getElementById('sliderMax');
+        const errorMessageEl = document.getElementById('errorMessage');
+        const errorTextEl = document.getElementById('errorText');
+        
+        const labelResult1 = document.getElementById('labelResult1');
+        const valResult1 = document.getElementById('valResult1');
+        const badgeResult1 = document.getElementById('badgeResult1');
+        const cardResult1 = document.getElementById('cardResult1');
+        
+        const labelResult2 = document.getElementById('labelResult2');
+        const valResult2 = document.getElementById('valResult2');
+        const badgeResult2 = document.getElementById('badgeResult2');
+        const cardResult2 = document.getElementById('cardResult2');
+        
+        const zoneBadge = document.getElementById('zoneBadge');
+        const fluid = document.getElementById('fluid');
+        const body = document.body;
+
+        // Current active original unit
+        let currentUnit = 'C';
+
+        // Set limits for sliders based on units
+        const unitConfig = {
+            'C': { min: -100, max: 200, labelMin: '-100°C', labelMax: '200°C', absZero: -273.15 },
+            'F': { min: -148, max: 392, labelMin: '-148°F', labelMax: '392°F', absZero: -459.67 },
+            'K': { min: 0, max: 500, labelMin: '0 K', labelMax: '500 K', absZero: 0 }
+        };
+
+        // Handle original unit change
+        unitTabs.forEach((tab, index) => {
+            tab.addEventListener('click', () => {
+                unitTabs.forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+                
+                // Slide indicator
+                unitSlider.style.transform = `translateX(${index * 100}%)`;
+                
+                const unit = tab.dataset.unit;
+                const value = parseFloat(tempValEl.value);
+                
+                // Before changing unit, convert the current value to the new unit so the sliders transition nicely
+                if (!isNaN(value)) {
+                    const converted = convertValue(value, currentUnit, unit);
+                    tempValEl.value = formatNumber(converted);
+                }
+                
+                currentUnit = unit;
+                updateSliderConfig();
+                calculateAndDisplay();
+            });
+        });
+
+        // Initialize/Update slider bounds when unit changes
+        function updateSliderConfig() {
+            const config = unitConfig[currentUnit];
+            tempSlider.min = config.min;
+            tempSlider.max = config.max;
+            sliderMinEl.textContent = config.labelMin;
+            sliderMaxEl.textContent = config.labelMax;
+            
+            // Sync slider position to current value
+            const val = parseFloat(tempValEl.value);
+            if (!isNaN(val)) {
+                tempSlider.value = val;
+            }
+        }
+
+        // Event listener for numeric value input
+        tempValEl.addEventListener('input', () => {
+            const val = parseFloat(tempValEl.value);
+            if (!isNaN(val)) {
+                tempSlider.value = val;
+            }
+            calculateAndDisplay();
+        });
+
+        // Event listener for range slider drag
+        tempSlider.addEventListener('input', () => {
+            tempValEl.value = parseFloat(tempSlider.value);
+            calculateAndDisplay();
+        });
+
+        // Helper conversion calculations
+        function convertValue(val, from, to) {
+            if (from === to) return val;
+            
+            // Convert to Celsius base
+            let c;
+            if (from === 'C') {
+                c = val;
+            } else if (from === 'F') {
+                c = (val - 32) * 5/9;
+            } else if (from === 'K') {
+                c = val - 273.15;
+            }
+
+            // Convert from Celsius base to target
+            if (to === 'C') {
+                return c;
+            } else if (to === 'F') {
+                return c * 9/5 + 32;
+            } else if (to === 'K') {
+                return c + 273.15;
+            }
+        }
+
+        // Formatter to avoid long decimals
+        function formatNumber(num) {
+            if (isNaN(num)) return '';
+            // If it's an integer, keep it simple. If decimal, round to 2 places
+            return Number(num.toFixed(2)).toString();
+        }
+
+        // Logic core
+        function calculateAndDisplay() {
+            const inputVal = parseFloat(tempValEl.value);
+            
+            if (isNaN(inputVal)) {
+                clearOutputs();
+                return;
+            }
+
+            // Absolute Zero Checks
+            const limit = unitConfig[currentUnit].absZero;
+            if (inputVal < limit) {
+                errorMessageEl.style.display = 'flex';
+                errorTextEl.textContent = `Temperature cannot be below Absolute Zero (${limit}°${currentUnit === 'K' ? '' : currentUnit}).`;
+                clearOutputs();
+                updateThermometerVisual(limit, currentUnit);
+                return;
+            } else {
+                errorMessageEl.style.display = 'none';
+            }
+
+            // Calculate conversions
+            let targetUnits = ['C', 'F', 'K'].filter(u => u !== currentUnit);
+            
+            const val1 = convertValue(inputVal, currentUnit, targetUnits[0]);
+            const val2 = convertValue(inputVal, currentUnit, targetUnits[1]);
+
+            // Set result cards
+            displayResult(cardResult1, labelResult1, valResult1, badgeResult1, val1, targetUnits[0]);
+            displayResult(cardResult2, labelResult2, valResult2, badgeResult2, val2, targetUnits[1]);
+
+            // Update thermometer
+            updateThermometerVisual(inputVal, currentUnit);
+        }
+
+        function displayResult(card, labelEl, valEl, badgeEl, val, unit) {
+            valEl.textContent = formatNumber(val);
+            badgeEl.textContent = unit === 'K' ? 'K' : `°${unit}`;
+            labelEl.textContent = unit === 'C' ? 'Celsius' : (unit === 'F' ? 'Fahrenheit' : 'Kelvin');
+        }
+
+        function clearOutputs() {
+            valResult1.textContent = '--';
+            valResult2.textContent = '--';
+            fluid.style.height = '0%';
+        }
+
+        // Thermometer fluid and styling update based on temperature
+        function updateThermometerVisual(value, unit) {
+            // Get Celsius equivalent for thermal zones
+            const tempC = convertValue(value, unit, 'C');
+            
+            // Adjust fluid height (let's map -50°C to 100°C range to 0% to 100% height)
+            let minC = -40;
+            let maxC = 80;
+            let percent = ((tempC - minC) / (maxC - minC)) * 100;
+            percent = Math.max(5, Math.min(100, percent)); // Clamp between 5% and 100% so bulb always looks connected
+            
+            fluid.style.height = `${percent}%`;
+
+            // State changes
+            let themeClass = 'state-moderate';
+            let label = 'Moderate';
+            
+            if (tempC <= 0) {
+                themeClass = 'state-freezing';
+                label = 'Freezing';
+            } else if (tempC > 0 && tempC <= 15) {
+                themeClass = 'state-cold';
+                label = 'Cold';
+            } else if (tempC > 15 && tempC <= 26) {
+                themeClass = 'state-moderate';
+                label = 'Moderate / Room Temp';
+            } else if (tempC > 26 && tempC <= 45) {
+                themeClass = 'state-warm';
+                label = 'Warm';
+            } else {
+                themeClass = 'state-hot';
+                label = 'Hot / Extreme';
+            }
+
+            // Remove existing state classes and add new state class without wiping the theme
+            body.classList.remove('state-freezing', 'state-cold', 'state-moderate', 'state-warm', 'state-hot');
+            body.classList.add(themeClass);
+            
+            // Update badge text and styles
+            zoneBadge.textContent = label;
+            
+            // Apply background theme classes based on custom properties mapped in CSS
+            if (themeClass === 'state-freezing') {
+                zoneBadge.style.backgroundColor = 'rgba(6, 182, 212, 0.2)';
+                zoneBadge.style.color = '#22d3ee';
+                zoneBadge.style.border = '1px solid rgba(6, 182, 212, 0.4)';
+            } else if (themeClass === 'state-cold') {
+                zoneBadge.style.backgroundColor = 'rgba(59, 130, 246, 0.2)';
+                zoneBadge.style.color = '#60a5fa';
+                zoneBadge.style.border = '1px solid rgba(59, 130, 246, 0.4)';
+            } else if (themeClass === 'state-moderate') {
+                zoneBadge.style.backgroundColor = 'rgba(16, 185, 129, 0.2)';
+                zoneBadge.style.color = '#34d399';
+                zoneBadge.style.border = '1px solid rgba(16, 185, 129, 0.4)';
+            } else if (themeClass === 'state-warm') {
+                zoneBadge.style.backgroundColor = 'rgba(245, 158, 11, 0.2)';
+                zoneBadge.style.color = '#fbbf24';
+                zoneBadge.style.border = '1px solid rgba(245, 158, 11, 0.4)';
+            } else if (themeClass === 'state-hot') {
+                zoneBadge.style.backgroundColor = 'rgba(239, 68, 68, 0.2)';
+                zoneBadge.style.color = '#fca5a5';
+                zoneBadge.style.border = '1px solid rgba(239, 68, 68, 0.4)';
+            }
+        }
+
+        // Theme switching logic
+        const themeButtons = document.querySelectorAll('.theme-btn');
+        themeButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                themeButtons.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                
+                const theme = btn.dataset.theme;
+                // Remove existing theme classes from body
+                body.classList.remove('theme-nebula', 'theme-cyberpunk', 'theme-forest', 'theme-light');
+                // Add the new theme class
+                body.classList.add(`theme-${theme}`);
+                
+                // Re-run visualizer styling calculation to match the theme accent
+                calculateAndDisplay();
+            });
+        });
+
+        // Initialize
+        updateSliderConfig();
+        calculateAndDisplay();
+    </script>
+</body>
+</html>
